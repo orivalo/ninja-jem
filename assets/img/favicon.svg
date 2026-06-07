@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ninja Jem">
+  <rect width="64" height="64" rx="14" fill="#121212"/>
+  <!-- guitar pick -->
+  <path d="M32 12c5 0 9 3.2 10 7.8 1 4 -.4 6.9 -.4 10.6 0 6.2 5.6 8.6 5.6 16.8 0 4 -3.1 6.8 -7 6.8 -2.2 0 -4 -1.2 -8.2 -1.2s-6 1.2 -8.2 1.2c-3.9 0 -7 -2.8 -7 -6.8 0 -8.2 5.6 -10.6 5.6 -16.8 0 -3.7 -1.4 -6.6 -.4 -10.6C23 15.2 27 12 32 12z" fill="#d4202c"/>
+  <!-- ninja eye band -->
+  <rect x="20" y="30" width="24" height="7" rx="3.5" fill="#121212"/>
+  <rect x="23.5" y="31.5" width="6" height="4" rx="2" fill="#fff"/>
+  <rect x="34.5" y="31.5" width="6" height="4" rx="2" fill="#fff"/>
+</svg>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Заметки · Ninja Jem</title>
+  <meta name="description" content="Личный дневник практики и копилка табов — хранится в браузере. Экспорт и импорт резервной копии." />
+  <meta name="author" content="Ninja Jem" />
+  <meta name="theme-color" content="#121212" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Заметки · Ninja Jem" />
+  <meta property="og:description" content="Заметки и табы с сохранением в браузере и резервной копией." />
+  <meta property="og:image" content="assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Oswald:wght@500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script>try{var t=JSON.parse(localStorage.getItem('ff_theme'))||'dark';document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('ff_lang');document.documentElement.setAttribute('lang',l==='en'?'en':'ru');}catch(e){}</script>
+</head>
+<body data-page="notes">
+  <header id="site-nav"></header>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow" data-i18n="nav.notes"></span>
+      <h1 data-lang="ru">Заметки</h1><h1 data-lang="en">Notes</h1>
+      <p class="lead" data-lang="ru">Твой дневник практики и копилка табов. Всё хранится прямо в браузере.</p>
+      <p class="lead" data-lang="en">Your practice journal and tab stash. Everything is stored right in your browser.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid grid-2" style="align-items:start">
+      <!-- NOTES -->
+      <div>
+        <h2 data-lang="ru">Мои заметки</h2><h2 data-lang="en">My notes</h2>
+        <div class="card" style="margin-bottom:20px">
+          <input class="field" id="noteTitle" data-i18n-ph="notes.titlePh" style="margin-bottom:10px">
+          <textarea class="field" id="noteBody" rows="3" data-i18n-ph="notes.placeholder"></textarea>
+          <button class="btn btn--primary btn--sm" id="addNote" style="margin-top:12px" data-i18n="notes.add"></button>
+        </div>
+        <div id="noteList"></div>
+      </div>
+
+      <!-- TABS -->
+      <div>
+        <h2 data-i18n="notes.tabTitle"></h2>
+        <div class="card" style="margin-bottom:20px">
+          <input class="field" id="tabTitle" data-i18n-ph="notes.titlePh" style="margin-bottom:10px">
+          <textarea class="field field--mono" id="tabBody" rows="6" data-i18n-ph="notes.tabPlaceholder"></textarea>
+          <div class="tab" id="tabPreview" style="margin-top:12px;display:none"></div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn btn--ghost btn--sm" id="renderTab" data-i18n="notes.render"></button>
+            <button class="btn btn--primary btn--sm" id="saveTab" data-i18n="common.save"></button>
+          </div>
+        </div>
+        <div id="tabList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BACKUP -->
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section-head"><h2 data-i18n="notes.backup"></h2>
+        <p class="muted" data-lang="ru">Сохрани всё (заметки, табы и прогресс) в файл — и перенеси на другое устройство.</p>
+        <p class="muted" data-lang="en">Save everything (notes, tabs and progress) to a file — and move it to another device.</p>
+      </div>
+      <div class="row">
+        <button class="btn btn--ghost" id="exportBtn" data-i18n="common.export"></button>
+        <label class="btn btn--ghost" style="cursor:pointer"><span data-i18n="common.import"></span>
+          <input type="file" id="importInput" accept="application/json" hidden></label>
+      </div>
+    </div>
+  </section>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/data/chords.js"></script>
+  <script src="assets/js/data/scales.js"></script>
+  <script src="assets/js/data/genres.js"></script>
+  <script src="assets/js/data/curriculum.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/diagrams.js"></script>
+  <script src="assets/js/tabs.js"></script>
+  <script src="assets/js/metronome.js"></script>
+  <script src="assets/js/tuner.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+  (function () {
+    var t = function (k) { return GP.i18n.t(k); };
+    function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+    function fmtDate(ts){ try { return new Date(ts).toLocaleDateString(GP.i18n.lang==='en'?'en-US':'ru-RU',{year:'numeric',month:'short',day:'numeric'}); } catch(e){ return ''; } }
+
+    /* ----- notes ----- */
+    var noteList = document.getElementById('noteList');
+    function renderNotes() {
+      var notes = GP.store.getNotes();
+      if (!notes.length) { noteList.innerHTML = '<p class="muted">' + t('notes.empty') + '</p>'; return; }
+      noteList.innerHTML = notes.map(function (n) {
+        return '<div class="note" data-id="' + n.id + '">' +
+          '<div class="note__head"><strong>' + (esc(n.title) || '•') + '</strong>' +
+          '<span class="row" style="gap:8px"><span class="note__date">' + fmtDate(n.ts) + '</span>' +
+          '<button class="btn btn--sm btn--ghost js-edit">✎</button>' +
+          '<button class="btn btn--sm btn--ghost js-del">✕</button></span></div>' +
+          '<div class="note__body" style="white-space:pre-wrap">' + esc(n.body) + '</div></div>';
+      }).join('');
+    }
+    document.getElementById('addNote').addEventListener('click', function () {
+      var ti = document.getElementById('noteTitle'), bo = document.getElementById('noteBody');
+      if (!ti.value.trim() && !bo.value.trim()) return;
+      GP.store.addNote(ti.value.trim(), bo.value.trim());
+      ti.value = ''; bo.value = '';
+      GP.store.refreshBadges();
+      renderNotes(); GP.app.toast(t('toast.saved'));
+    });
+    noteList.addEventListener('click', function (e) {
+      var card = e.target.closest('.note'); if (!card) return;
+      var id = card.dataset.id;
+      if (e.target.closest('.js-del')) {
+        GP.store.deleteNote(id); renderNotes(); GP.app.toast(t('toast.deleted')); return;
+      }
+      if (e.target.closest('.js-edit')) {
+        var n = GP.store.getNotes().filter(function (x) { return x.id === id; })[0]; if (!n) return;
+        card.innerHTML = '<input class="field js-et" value="' + esc(n.title) + '" style="margin-bottom:10px">' +
+          '<textarea class="field js-eb" rows="3">' + esc(n.body) + '</textarea>' +
+          '<div class="row" style="margin-top:10px"><button class="btn btn--primary btn--sm js-save">' + t('common.save') + '</button></div>';
+        card.querySelector('.js-save').addEventListener('click', function () {
+          GP.store.updateNote(id, card.querySelector('.js-et').value.trim(), card.querySelector('.js-eb').value.trim());
+          renderNotes(); GP.app.toast(t('toast.saved'));
+        });
+      }
+    });
+
+    /* ----- tabs ----- */
+    var tabList = document.getElementById('tabList');
+    document.getElementById('renderTab').addEventListener('click', function () {
+      var pv = document.getElementById('tabPreview');
+      pv.style.display = 'block';
+      GP.tabs.into(pv, document.getElementById('tabBody').value);
+    });
+    document.getElementById('saveTab').addEventListener('click', function () {
+      var ti = document.getElementById('tabTitle'), bo = document.getElementById('tabBody');
+      if (!bo.value.trim()) return;
+      GP.store.addTab(ti.value.trim(), bo.value.trim());
+      ti.value = ''; bo.value = '';
+      document.getElementById('tabPreview').style.display = 'none';
+      renderTabs(); GP.app.toast(t('toast.saved'));
+    });
+    function renderTabs() {
+      var tabs = GP.store.getTabs();
+      tabList.innerHTML = tabs.map(function (x) {
+        return '<div class="note" data-id="' + x.id + '">' +
+          '<div class="note__head"><strong>' + (esc(x.title) || '•') + '</strong>' +
+          '<button class="btn btn--sm btn--ghost js-tdel">✕</button></div>' +
+          '<div class="tab">' + GP.tabs.render(x.body) + '</div></div>';
+      }).join('');
+    }
+    tabList.addEventListener('click', function (e) {
+      if (e.target.closest('.js-tdel')) {
+        GP.store.deleteTab(e.target.closest('.note').dataset.id); renderTabs(); GP.app.toast(t('toast.deleted'));
+      }
+    });
+
+    /* ----- backup ----- */
+    document.getElementById('exportBtn').addEventListener('click', function () {
+      var data = JSON.stringify(GP.store.exportAll(), null, 2);
+      var blob = new Blob([data], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'ninja-jem-backup.json';
+      document.body.appendChild(a); a.click(); a.remove();
+    });
+    document.getElementById('importInput').addEventListener('change', function (e) {
+      var file = e.target.files[0]; if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        try {
+          var obj = JSON.parse(reader.result);
+          if (GP.store.importAll(obj)) { GP.app.toast(t('toast.imported')); setTimeout(function(){ location.reload(); }, 700); }
+          else GP.app.toast(t('toast.importErr'));
+        } catch (err) { GP.app.toast(t('toast.importErr')); }
+      };
+      reader.readAsText(file);
+    });
+
+    renderNotes(); renderTabs();
+    GP.i18n.onChange(function () { renderNotes(); renderTabs(); });
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Грамота гитариста · Ninja Jem</title>
+  <meta name="description" content="Как держать гитару и гриф, настройка с опорными нотами, чтение табов и нот, карта грифа, техники и метроном." />
+  <meta name="author" content="Ninja Jem" />
+  <meta name="theme-color" content="#121212" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Грамота гитариста · Ninja Jem" />
+  <meta property="og:description" content="База: посадка, настройка, чтение табов и нот, карта грифа, техники, метроном." />
+  <meta property="og:image" content="assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Oswald:wght@500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script>try{var t=JSON.parse(localStorage.getItem('ff_theme'))||'dark';document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('ff_lang');document.documentElement.setAttribute('lang',l==='en'?'en':'ru');}catch(e){}</script>
+</head>
+<body data-page="basics">
+  <header id="site-nav"></header>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow" data-i18n="nav.basics"></span>
+      <h1 data-lang="ru">Грамота гитариста</h1><h1 data-lang="en">Guitar literacy</h1>
+      <p class="lead" data-lang="ru">База, на которой держится всё: как держать, как настроить, как читать.</p>
+      <p class="lead" data-lang="en">The base everything rests on: how to hold, tune and read.</p>
+    </div>
+  </section>
+
+  <!-- POSTURE -->
+  <section class="section" id="posture">
+    <div class="wrap">
+      <div class="section-head"><h2 data-lang="ru">Как держать гитару и гриф</h2><h2 data-lang="en">How to hold the guitar & neck</h2></div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3 data-lang="ru">Посадка</h3><h3 data-lang="en">Sitting position</h3>
+          <ul data-lang="ru">
+            <li>Сядь на край стула, спина прямая, плечи расслаблены.</li>
+            <li>Корпус гитары — на правом бедре (классическая посадка — на левом).</li>
+            <li>Гриф чуть приподнят, не «лежит» горизонтально.</li>
+            <li>Правое предплечье свободно лежит на корпусе.</li>
+          </ul>
+          <ul data-lang="en">
+            <li>Sit on the edge of the chair, back straight, shoulders relaxed.</li>
+            <li>Body on your right thigh (classical position uses the left).</li>
+            <li>Neck slightly raised, not lying flat.</li>
+            <li>Right forearm rests freely on the body.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 data-lang="ru">Левая рука и гриф</h3><h3 data-lang="en">Fretting hand & neck</h3>
+          <ul data-lang="ru">
+            <li>Большой палец — сзади грифа, примерно по центру.</li>
+            <li>Прижимай струны подушечками пальцев у самого порожка лада.</li>
+            <li>Запястье не заламывай — оно почти прямое.</li>
+            <li>Ногти на левой руке коротко подстрижены.</li>
+          </ul>
+          <ul data-lang="en">
+            <li>Thumb behind the neck, roughly centred.</li>
+            <li>Press with fingertips right next to the fret wire.</li>
+            <li>Don't kink the wrist — keep it nearly straight.</li>
+            <li>Keep fretting-hand nails short.</li>
+          </ul>
+          <div class="callout"><p class="mb0" data-lang="ru"><strong>Тест:</strong> если нота дребезжит — дави ближе к порожку и чуть сильнее.</p><p class="mb0" data-lang="en"><strong>Test:</strong> if a note buzzes — press closer to the fret and a touch harder.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TUNING -->
+  <section class="section section--alt" id="tuning">
+    <div class="wrap">
+      <div class="section-head"><h2 data-i18n="tuner.title"></h2><p class="muted" data-i18n="tuner.hint"></p></div>
+      <div class="widget" style="max-width:520px">
+        <div class="string-btns" id="tunerBtns"></div>
+        <p class="muted small center" style="margin:16px 0 0" data-lang="ru">Нажми «E A D G B e» от толстой струны к тонкой.</p>
+        <p class="muted small center" style="margin:16px 0 0" data-lang="en">Tap E A D G B e from the thickest to the thinnest string.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- READING TABS -->
+  <section class="section" id="read-tabs">
+    <div class="wrap">
+      <div class="section-head"><h2 data-lang="ru">Как читать табы</h2><h2 data-lang="en">How to read tabs</h2></div>
+      <div class="grid grid-2">
+        <div>
+          <p data-lang="ru">Табулатура — это 6 линий, по одной на каждую струну. <strong>Нижняя линия — самая толстая струна (E)</strong>, верхняя — самая тонкая (e). Цифра на линии — номер лада, <span class="mono">0</span> — открытая струна. Цифры друг под другом — играются вместе (аккорд), цифры по очереди слева направо — по очереди во времени.</p>
+          <p data-lang="en">A tab is 6 lines, one per string. <strong>The bottom line is the thickest string (E)</strong>, the top is the thinnest (e). A number on a line is the fret, <span class="mono">0</span> means open. Numbers stacked vertically are played together (a chord); numbers left-to-right happen one after another.</p>
+          <div class="tab" id="tabExample"></div>
+        </div>
+        <div class="card">
+          <h3 data-lang="ru">Символы техник</h3><h3 data-lang="en">Technique symbols</h3>
+          <table class="tbl">
+            <tbody>
+              <tr><td class="mono">h</td><td data-lang="ru">хаммер-он (восходящее легато)</td><td data-lang="en">hammer-on</td></tr>
+              <tr><td class="mono">p</td><td data-lang="ru">пулл-офф (нисходящее легато)</td><td data-lang="en">pull-off</td></tr>
+              <tr><td class="mono">/</td><td data-lang="ru">слайд вверх</td><td data-lang="en">slide up</td></tr>
+              <tr><td class="mono">\</td><td data-lang="ru">слайд вниз</td><td data-lang="en">slide down</td></tr>
+              <tr><td class="mono">b</td><td data-lang="ru">бенд (подтяжка)</td><td data-lang="en">bend</td></tr>
+              <tr><td class="mono">~</td><td data-lang="ru">вибрато</td><td data-lang="en">vibrato</td></tr>
+              <tr><td class="mono">x</td><td data-lang="ru">приглушённый удар</td><td data-lang="en">muted hit</td></tr>
+              <tr><td class="mono">PM</td><td data-lang="ru">палм-мьют</td><td data-lang="en">palm-mute</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- READING NOTATION (optional) -->
+  <section class="section section--alt" id="read-notes">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-lang="ru">Как читать ноты <span class="tag">по желанию</span></h2><h2 data-lang="en">How to read notation <span class="tag">optional</span></h2>
+        <p class="muted" data-lang="ru">Для гитары достаточно табов, но ноты открывают теорию и общий язык с другими музыкантами.</p>
+        <p class="muted" data-lang="en">Tabs are enough for guitar, but notation unlocks theory and a shared language with other musicians.</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3 data-lang="ru">Нотный стан</h3><h3 data-lang="en">The staff</h3>
+          <div id="staffSvg" style="margin:10px 0"></div>
+          <p class="muted" data-lang="ru">5 линий и скрипичный ключ (соль). Ноты на линиях снизу вверх: <span class="mono">E G B D F</span>, между линиями: <span class="mono">F A C E</span>.</p>
+          <p class="muted" data-lang="en">5 lines and the treble (G) clef. Notes on the lines bottom-up: <span class="mono">E G B D F</span>; in the spaces: <span class="mono">F A C E</span>.</p>
+        </div>
+        <div class="card">
+          <h3 data-lang="ru">Длительности</h3><h3 data-lang="en">Note durations</h3>
+          <ul data-lang="ru">
+            <li><strong>Целая</strong> — 4 доли.</li>
+            <li><strong>Половинная</strong> — 2 доли.</li>
+            <li><strong>Четверть</strong> — 1 доля (шаг метронома).</li>
+            <li><strong>Восьмая</strong> — пол-доли (две на счёт).</li>
+          </ul>
+          <ul data-lang="en">
+            <li><strong>Whole</strong> — 4 beats.</li>
+            <li><strong>Half</strong> — 2 beats.</li>
+            <li><strong>Quarter</strong> — 1 beat (a metronome step).</li>
+            <li><strong>Eighth</strong> — half a beat (two per count).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRETBOARD MAP -->
+  <section class="section" id="fretboard-map">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-lang="ru">Карта грифа</h2><h2 data-lang="en">Fretboard map</h2>
+        <p class="muted" data-lang="ru">Нажми на любую позицию, чтобы увидеть ноту. Учи по одной струне за раз.</p>
+        <p class="muted" data-lang="en">Tap any position to reveal its note. Learn one string at a time.</p>
+      </div>
+      <div class="row" style="margin-bottom:14px">
+        <button class="btn btn--sm btn--ghost" id="revealAll" data-lang="ru">Показать все</button>
+        <button class="btn btn--sm btn--ghost" id="revealAllEn" data-lang="en">Reveal all</button>
+        <button class="btn btn--sm btn--ghost" id="hideAll" data-lang="ru">Скрыть</button>
+        <button class="btn btn--sm btn--ghost" id="hideAllEn" data-lang="en">Hide</button>
+      </div>
+      <div class="fret-wide card" id="fretMap"></div>
+    </div>
+  </section>
+
+  <!-- TECHNIQUES -->
+  <section class="section section--alt" id="techniques">
+    <div class="wrap">
+      <div class="section-head"><h2 data-lang="ru">Базовые техники</h2><h2 data-lang="en">Core techniques</h2></div>
+      <div class="grid grid-3" id="techGrid"></div>
+    </div>
+  </section>
+
+  <!-- METRONOME -->
+  <section class="section" id="metronome">
+    <div class="wrap">
+      <div class="section-head"><h2 data-i18n="metro.title"></h2>
+        <p class="muted" data-lang="ru">Главный тренажёр ровного ритма. Начинай медленно — скорость придёт сама.</p>
+        <p class="muted" data-lang="en">The number-one tool for steady rhythm. Start slow — speed follows.</p>
+      </div>
+      <div class="widget" style="max-width:480px">
+        <div class="metro__bpm"><span id="bpmVal">80</span> <span class="muted" style="font-size:1rem">BPM</span></div>
+        <div class="metro__beats" id="beatDots"></div>
+        <input type="range" id="bpmRange" min="40" max="200" value="80" style="margin:18px 0">
+        <div class="metro__row">
+          <button class="btn btn--primary" id="metroToggle" data-i18n="metro.start"></button>
+          <label class="row" style="gap:6px"><span class="muted small" data-i18n="metro.beats"></span>
+            <select id="beatSel" class="field" style="width:auto">
+              <option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="6">6</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/data/chords.js"></script>
+  <script src="assets/js/data/scales.js"></script>
+  <script src="assets/js/data/genres.js"></script>
+  <script src="assets/js/data/curriculum.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/diagrams.js"></script>
+  <script src="assets/js/tabs.js"></script>
+  <script src="assets/js/metronome.js"></script>
+  <script src="assets/js/tuner.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+  (function () {
+    var pick = function (o) { return GP.i18n.pick(o); };
+
+    /* tuner */
+    var tb = document.getElementById('tunerBtns');
+    GP.diagrams.STR_NAMES.forEach(function (nm, i) {
+      var b = document.createElement('button'); b.textContent = nm;
+      b.addEventListener('click', function () {
+        GP.tuner.play(i);
+        b.classList.add('ring'); setTimeout(function () { b.classList.remove('ring'); }, 600);
+      });
+      tb.appendChild(b);
+    });
+
+    /* example tab */
+    GP.tabs.into(document.getElementById('tabExample'),
+      "e|-----0-----3-----|\nB|---1-----1-------|\nG|-0-----0-----0---|\nD|-----------------|\nA|-----------------|\nE|-----------------|");
+
+    /* staff svg */
+    document.getElementById('staffSvg').innerHTML =
+      '<svg viewBox="0 0 260 90" style="width:100%;max-width:260px">' +
+      [0,1,2,3,4].map(function(i){return '<line x1="10" y1="'+(20+i*12)+'" x2="250" y2="'+(20+i*12)+'" stroke="var(--ink-mute)" stroke-width="1"/>';}).join('') +
+      '<text x="14" y="58" font-size="46" fill="var(--red)" font-family="serif">𝄞</text>' +
+      '</svg>';
+
+    /* fretboard map */
+    var fm = document.getElementById('fretMap');
+    fm.innerHTML = GP.diagrams.fretMapSVG(0, 12);
+    fm.addEventListener('click', function (e) {
+      var g = e.target.closest('.fm-pos'); if (!g) return;
+      var lbl = g.querySelector('.fm-label');
+      lbl.setAttribute('opacity', lbl.getAttribute('opacity') === '0' ? '1' : '0');
+    });
+    function setAll(op) { fm.querySelectorAll('.fm-label').forEach(function (l) { l.setAttribute('opacity', op); }); }
+    document.getElementById('revealAll').addEventListener('click', function () { setAll('1'); });
+    document.getElementById('revealAllEn').addEventListener('click', function () { setAll('1'); });
+    document.getElementById('hideAll').addEventListener('click', function () { setAll('0'); });
+    document.getElementById('hideAllEn').addEventListener('click', function () { setAll('0'); });
+
+    /* techniques */
+    var techs = [
+      { t: { ru: 'Чередующийся штрих', en: 'Alternate picking' }, d: { ru: 'Строго вниз-вверх-вниз-вверх. Основа скорости.', en: 'Strict down-up-down-up. The base of speed.' }, tab: 'e|-0-1-0-1-0-1-|' },
+      { t: { ru: 'Хаммер-он / пулл-офф', en: 'Hammer-on / pull-off' }, d: { ru: 'Звук от пальцев, без удара медиатором.', en: 'Sound from the fingers, no pick.' }, tab: 'G|-5h7-7p5----|' },
+      { t: { ru: 'Слайд', en: 'Slide' }, d: { ru: 'Скользи к ноте, не отпуская струну.', en: 'Glide to the note without releasing.' }, tab: 'D|-5/7-7\\5----|' },
+      { t: { ru: 'Бенд', en: 'Bend' }, d: { ru: 'Подтяни струну до нужной высоты.', en: 'Push the string up to pitch.' }, tab: 'B|-7b-7b------|' },
+      { t: { ru: 'Вибрато', en: 'Vibrato' }, d: { ru: 'Лёгкие колебания высоты — «голос».', en: 'Gentle pitch wobble — your "voice".' }, tab: 'e|-7~~~~------|' },
+      { t: { ru: 'Палм-мьют', en: 'Palm-mute' }, d: { ru: 'Ребро ладони у бриджа — тяжёлый звук.', en: 'Palm edge at the bridge — heavy tone.' }, tab: 'PM..........\nE|-0-0-0-0----|' }
+    ];
+    function renderTech() {
+      var grid = document.getElementById('techGrid'); grid.innerHTML = '';
+      techs.forEach(function (x) {
+        var c = document.createElement('div'); c.className = 'card';
+        c.innerHTML = '<h3>' + pick(x.t) + '</h3><p class="muted">' + pick(x.d) + '</p><div class="tab">' + GP.tabs.render(x.tab) + '</div>';
+        grid.appendChild(c);
+      });
+    }
+    renderTech();
+    GP.i18n.onChange(renderTech);
+
+    /* metronome */
+    var bpmRange = document.getElementById('bpmRange'), bpmVal = document.getElementById('bpmVal'),
+        toggle = document.getElementById('metroToggle'), beatSel = document.getElementById('beatSel'),
+        beatDots = document.getElementById('beatDots');
+    function renderDots() {
+      beatDots.innerHTML = '';
+      for (var i = 0; i < GP.metronome.beats; i++) { var d = document.createElement('div'); d.className = 'metro__beat'; beatDots.appendChild(d); }
+    }
+    GP.metronome.setBpm(80); GP.metronome.setBeats(4); renderDots();
+    bpmRange.addEventListener('input', function () { bpmVal.textContent = bpmRange.value; GP.metronome.setBpm(+bpmRange.value); });
+    beatSel.addEventListener('change', function () { GP.metronome.setBeats(+beatSel.value); renderDots(); });
+    GP.metronome.onTick(function (beat) {
+      var dots = beatDots.children;
+      for (var i = 0; i < dots.length; i++) dots[i].classList.toggle('on', i === beat);
+    });
+    toggle.addEventListener('click', function () {
+      GP.metronome.toggle();
+      toggle.textContent = GP.i18n.t(GP.metronome.running ? 'metro.stop' : 'metro.start');
+      if (!GP.metronome.running) { var dots = beatDots.children; for (var i = 0; i < dots.length; i++) dots[i].classList.remove('on'); }
+    });
+    GP.i18n.onChange(function () { if (!GP.metronome.running) toggle.textContent = GP.i18n.t('metro.start'); });
+  })();
+  </script>
+</body>
+</html>

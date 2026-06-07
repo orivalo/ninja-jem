@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Прогресс · Ninja Jem</title>
+  <meta name="description" content="Стрик, очки опыта, ранг, достижения и календарь практики — видно каждый шаг прогресса." />
+  <meta name="author" content="Ninja Jem" />
+  <meta name="theme-color" content="#121212" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Прогресс · Ninja Jem" />
+  <meta property="og:description" content="Стрик, XP, ранг, бейджи и календарь практики." />
+  <meta property="og:image" content="assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Oswald:wght@500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script>try{var t=JSON.parse(localStorage.getItem('ff_theme'))||'dark';document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('ff_lang');document.documentElement.setAttribute('lang',l==='en'?'en':'ru');}catch(e){}</script>
+</head>
+<body data-page="progress">
+  <header id="site-nav"></header>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow" data-i18n="nav.progress"></span>
+      <h1 data-lang="ru">Твой прогресс</h1><h1 data-lang="en">Your progress</h1>
+      <p class="lead" data-lang="ru">Маленькие шаги каждый день складываются в большой результат.</p>
+      <p class="lead" data-lang="en">Small steps every day add up to a big result.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid-4" style="margin-bottom:18px">
+        <div class="stat"><b id="stStreak">0</b><span data-i18n="progress.streak"></span></div>
+        <div class="stat"><b id="stXp">0</b><span data-i18n="progress.xp"></span></div>
+        <div class="stat"><b id="stRank" style="font-size:1.6rem">—</b><span data-i18n="progress.userlevel"></span></div>
+        <div class="stat"><b id="stLevels">0/7</b><span data-i18n="progress.levelsDone"></span></div>
+      </div>
+      <div class="row">
+        <button class="btn btn--primary" id="logBtn" data-i18n="common.markToday"></button>
+        <a class="btn btn--ghost" href="path.html" data-i18n="nav.path"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section-head"><h2 data-i18n="progress.byLevel"></h2></div>
+      <div id="levelBars"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2 data-i18n="progress.badges"></h2></div>
+      <div class="badge-grid" id="badgeGrid"></div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section-head"><h2 data-i18n="progress.calendar"></h2>
+        <p class="muted" data-lang="ru">Каждый квадрат — день. Заполненные — дни, когда ты занимался.</p>
+        <p class="muted" data-lang="en">Each square is a day. Filled ones are days you practised.</p>
+      </div>
+      <div class="card"><div class="heatmap" id="heatmap"></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <button class="btn btn--ghost" id="resetBtn" data-i18n="progress.resetAll"></button>
+    </div>
+  </section>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/data/chords.js"></script>
+  <script src="assets/js/data/scales.js"></script>
+  <script src="assets/js/data/genres.js"></script>
+  <script src="assets/js/data/curriculum.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/diagrams.js"></script>
+  <script src="assets/js/tabs.js"></script>
+  <script src="assets/js/metronome.js"></script>
+  <script src="assets/js/tuner.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+  (function () {
+    var pick = function (o) { return GP.i18n.pick(o); };
+    var t = function (k) { return GP.i18n.t(k); };
+
+    function render() {
+      GP.store.refreshBadges();
+      var levels = GP.curriculum.levels;
+      document.getElementById('stStreak').textContent = GP.store.getStreak();
+      document.getElementById('stXp').textContent = GP.store.getXP();
+      document.getElementById('stRank').textContent = t('rank.' + GP.store.rank());
+      document.getElementById('stLevels').textContent = GP.store.completedLevels() + '/' + levels.length;
+
+      // per-level bars
+      document.getElementById('levelBars').innerHTML = levels.map(function (lv) {
+        var total = lv.tasks.length, done = GP.store.levelDoneCount(lv.id, total);
+        var p = total ? Math.round(done / total * 100) : 0;
+        var complete = GP.store.isLevelComplete(lv.id);
+        return '<div style="margin-bottom:16px">' +
+          '<div class="row between"><a href="path.html#level-' + lv.id + '"><strong>' + lv.id + '. ' + pick(lv.title) + '</strong>' + (complete ? ' <span class="tag tag--done">' + t('common.done') + '</span>' : '') + '</a>' +
+          '<span class="muted small">' + done + '/' + total + '</span></div>' +
+          '<div class="bar" style="margin-top:6px"><i style="width:' + p + '%"></i></div></div>';
+      }).join('');
+
+      // badges
+      var got = GP.store.getBadges();
+      document.getElementById('badgeGrid').innerHTML = GP.BADGES.map(function (b) {
+        var on = !!got[b.id];
+        return '<div class="badge' + (on ? '' : ' locked') + '"><div class="badge__emoji">' + b.emoji + '</div>' +
+          '<div class="badge__name">' + pick(b.name) + '</div><div class="badge__desc">' + pick(b.desc) + '</div></div>';
+      }).join('');
+
+      // heatmap (last 364 days + today)
+      var practiced = {}; GP.store.getPracticeDays().forEach(function (d) { practiced[d] = true; });
+      var cells = [], d = new Date(); d.setHours(0,0,0,0);
+      for (var i = 363; i >= 0; i--) {
+        var dt = new Date(d); dt.setDate(d.getDate() - i);
+        var key = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+        cells.push('<i class="' + (practiced[key] ? 'lvl3' : '') + '" title="' + key + '"></i>');
+      }
+      document.getElementById('heatmap').innerHTML = cells.join('');
+    }
+
+    document.getElementById('logBtn').addEventListener('click', function () {
+      if (GP.store.logPractice()) { GP.app.toast(t('toast.practiceLogged')); render(); }
+      else GP.app.toast(t('toast.alreadyToday'));
+    });
+    document.getElementById('resetBtn').addEventListener('click', function () {
+      if (confirm(t('progress.confirmReset'))) { GP.store.resetAll(); GP.app.toast(t('toast.reset')); render(); }
+    });
+
+    render();
+    GP.i18n.onChange(render);
+  })();
+  </script>
+</body>
+</html>

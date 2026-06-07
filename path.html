@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Старт — путь обучения · Ninja Jem</title>
+  <meta name="description" content="Путь гитариста по уровням: 80% практики, 20% теории, подсказки и видео к каждому заданию, прыжок на нужный уровень." />
+  <meta name="author" content="Ninja Jem" />
+  <meta name="theme-color" content="#121212" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Старт — путь обучения · Ninja Jem" />
+  <meta property="og:description" content="Уровни от новичка к соло, с подсказками и видео к каждому шагу." />
+  <meta property="og:image" content="assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Oswald:wght@500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script>try{var t=JSON.parse(localStorage.getItem('ff_theme'))||'dark';document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('ff_lang');document.documentElement.setAttribute('lang',l==='en'?'en':'ru');}catch(e){}</script>
+</head>
+<body data-page="path">
+  <header id="site-nav"></header>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow" data-i18n="nav.path"></span>
+      <h1 data-lang="ru">Путь гитариста</h1>
+      <h1 data-lang="en">The guitarist's path</h1>
+      <p class="lead" data-i18n="path.intro"></p>
+      <p class="muted small" data-i18n="path.guidance" style="max-width:74ch;margin-top:4px"></p>
+
+      <div class="row between" style="margin-top:22px;align-items:flex-end">
+        <div>
+          <div class="muted small" style="margin-bottom:6px"><span data-i18n="common.genre"></span>:</div>
+          <div class="chips" id="genreChips"></div>
+        </div>
+        <div style="min-width:220px;flex:1;max-width:340px">
+          <div class="row between"><span class="muted small" data-lang="ru">Общий прогресс</span><span class="muted small" data-lang="en">Overall progress</span><span class="muted small" id="overallText">0/7</span></div>
+          <div class="bar" style="margin-top:6px"><i id="overallBar" style="width:0%"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- level chooser / jump ahead -->
+  <section class="section--tight" id="choose" style="border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="row between">
+        <div>
+          <h3 class="mb0" data-i18n="path.notBeginner"></h3>
+          <p class="muted small mb0" data-i18n="path.chooseLevel"></p>
+        </div>
+      </div>
+      <div class="chips" id="chooser" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap" id="levels"></div>
+  </section>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/data/chords.js"></script>
+  <script src="assets/js/data/scales.js"></script>
+  <script src="assets/js/data/genres.js"></script>
+  <script src="assets/js/data/curriculum.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/diagrams.js"></script>
+  <script src="assets/js/tabs.js"></script>
+  <script src="assets/js/metronome.js"></script>
+  <script src="assets/js/tuner.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+  (function () {
+    var pick = function (o) { return GP.i18n.pick(o); };
+    var t = function (k) { return GP.i18n.t(k); };
+    var levels = GP.curriculum.levels;
+    var container = document.getElementById("levels");
+    var chooser = document.getElementById("chooser");
+    var openLevels = new Set();
+
+    var CHEV = '<svg class="level__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>';
+
+    function pctOf(d, tot) { return tot ? Math.round(d / tot * 100) : 0; }
+
+    function helpLinks(item) {
+      var parts = [];
+      if (item.v) {
+        parts.push('<a class="help-link help-link--video" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=' +
+          encodeURIComponent(item.v) + '">📺 ' + t('common.video') + '</a>');
+      }
+      if (item.g) item.g.forEach(function (gd) {
+        parts.push('<a class="help-link" href="' + gd.p + '.html#' + gd.a + '">📖 ' + pick(gd.l) + '</a>');
+      });
+      return parts.length ? '<div class="help-links">' + parts.join('') + '</div>' : '';
+    }
+
+    function levelHTML(lv) {
+      var total = lv.tasks.length;
+      var done = GP.store.levelDoneCount(lv.id, total);
+      var complete = GP.store.isLevelComplete(lv.id);
+      var p = pctOf(done, total);
+      var genre = GP.app.getGenre();
+      var L = GP.i18n.lang;
+
+      var theory = lv.theory.map(function (th) {
+        return '<div class="theory-card"><p class="mb0">' + pick(th.x) + '</p>' + helpLinks(th) + '</div>';
+      }).join('<div style="height:8px"></div>');
+
+      var tasks = lv.tasks.map(function (tk, i) {
+        var ck = GP.store.isTask(lv.id, i);
+        var id = 'tk-' + lv.id + '-' + i;
+        return '<div class="task' + (ck ? ' done' : '') + '">' +
+          '<input type="checkbox" id="' + id + '" data-task data-level="' + lv.id + '" data-idx="' + i + '"' + (ck ? ' checked' : '') + '>' +
+          '<div class="flex-1">' +
+            '<label class="task__main" for="' + id + '">' +
+              '<span class="task__title">' + pick(tk.t) + '</span>' +
+              '<span class="task__desc">' + pick(tk.d) + '</span>' +
+            '</label>' +
+            (tk.tempo ? '<span class="task__tempo">⏱ ' + tk.tempo + '</span>' : '') +
+            (tk.tip ? '<span class="task__tip"><strong>' + t('common.tip') + ':</strong> ' + pick(tk.tip) + '</span>' : '') +
+            helpLinks(tk) +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      var g = GP.genres.get(genre, lv.id);
+      var songHtml = '';
+      if (g) {
+        var links = GP.genres.buildLinks(g.q);
+        songHtml = '<div class="theory-card">' +
+          '<strong>' + pick(g.title) + '</strong>' + (g.by && g.by !== '—' ? ' <span class="muted">— ' + g.by + '</span>' : '') +
+          '<p style="margin:6px 0">' + pick(g.focus) + '</p>' +
+          '<div class="row">' +
+            '<a class="btn btn--sm btn--ghost" target="_blank" rel="noopener" href="' + links.video + '">▶ ' + (L === 'en' ? 'Video' : 'Видео') + '</a>' +
+            '<a class="btn btn--sm btn--ghost" target="_blank" rel="noopener" href="' + links.tab + '">▦ ' + (L === 'en' ? 'Tabs' : 'Табы') + '</a>' +
+          '</div>' +
+          (g.riff ? '<div class="tab" style="margin-top:12px">' + GP.tabs.render(g.riff) + '</div>' : '') +
+          '</div>';
+      }
+
+      var sc = lv.selfcheck.map(function (s, i) {
+        return '<label><input type="checkbox" data-sc> ' + pick(s) + '</label>';
+      }).join('');
+
+      var genreName = pick(GP.genres.name(genre));
+
+      return '<section class="level' + (complete ? ' is-complete' : '') + '" id="level-' + lv.id + '" data-level="' + lv.id + '">' +
+        '<button class="level__head js-head" type="button">' +
+          '<span class="level__num">' + lv.id + '</span>' +
+          '<span class="level__meta"><h3>' + pick(lv.title) + (complete ? ' ✓' : '') + '</h3><p>' + pick(lv.subtitle) + '</p></span>' +
+          '<span class="level__pct"><span class="muted small js-count">' + done + '/' + total + ' ' + t('path.tasksDone') + '</span><span class="bar"><i class="js-bar" style="width:' + p + '%"></i></span></span>' +
+          CHEV +
+        '</button>' +
+        '<div class="level__body">' +
+          '<p class="muted">🎯 ' + pick(lv.goal) + '</p>' +
+          '<div class="lesson-block"><h4><span class="tag tag--theory">' + t('common.theory') + '</span> · 20%</h4>' + theory + '</div>' +
+          '<div class="lesson-block"><h4><span class="tag tag--practice">' + t('common.practice') + '</span> · 80%</h4>' + tasks + '</div>' +
+          (songHtml ? '<div class="lesson-block"><h4>' + t('common.song') + ' · ' + genreName + '</h4>' + songHtml + '</div>' : '') +
+          '<div class="lesson-block"><h4>' + t('common.selfcheck') + '</h4><div class="selfcheck">' + sc +
+            '<p class="muted small" style="margin:12px 0 0">' + t('path.checkHint') + '</p>' +
+            '<div class="row" style="margin-top:12px">' +
+              '<button class="btn btn--sm btn--amber js-pass" type="button">' + t('path.passCheck') + '</button>' +
+              '<button class="btn btn--sm ' + (complete ? 'btn--ghost' : 'btn--primary') + ' js-complete" type="button">' + (complete ? '✓ ' + t('common.done') : t('common.markDone')) + '</button>' +
+            '</div>' +
+          '</div></div>' +
+        '</div>' +
+      '</section>';
+    }
+
+    function renderLevels() {
+      container.innerHTML = levels.map(levelHTML).join('');
+      openLevels.forEach(function (id) {
+        var el = container.querySelector('#level-' + id);
+        if (el) el.classList.add('is-open');
+      });
+      updateOverall();
+    }
+
+    function renderChooser() {
+      chooser.innerHTML = levels.map(function (lv) {
+        var c = GP.store.isLevelComplete(lv.id);
+        return '<button class="chip js-jump' + (c ? ' is-active' : '') + '" data-jump="' + lv.id + '">' + t('common.level') + ' ' + lv.id + (c ? ' ✓' : '') + '</button>';
+      }).join('');
+    }
+
+    function updateOverall() {
+      var done = GP.store.completedLevels();
+      var totalL = levels.length;
+      document.getElementById('overallBar').style.width = Math.round(done / totalL * 100) + '%';
+      document.getElementById('overallText').textContent = done + '/' + totalL;
+    }
+
+    function updateLevelCount(lvl) {
+      var sec = container.querySelector('#level-' + lvl);
+      if (!sec) return;
+      var total = levels[lvl].tasks.length;
+      var done = GP.store.levelDoneCount(lvl, total);
+      sec.querySelector('.js-count').textContent = done + '/' + total + ' ' + t('path.tasksDone');
+      sec.querySelector('.js-bar').style.width = pctOf(done, total) + '%';
+    }
+
+    function completeLevel(lvl) {
+      if (GP.store.isLevelComplete(lvl)) {
+        GP.store.setLevelComplete(lvl, false); GP.store.addXP(-100);
+      } else {
+        GP.store.setLevelComplete(lvl, true); GP.store.addXP(100); GP.store.logPractice();
+        GP.app.toast(t('toast.levelDone') + 100 + t('toast.xp'));
+      }
+      GP.store.refreshBadges();
+      renderLevels(); renderChooser();
+    }
+
+    function passSelfcheck(lvl) {
+      var awarded = 0;
+      for (var i = 0; i <= lvl; i++) {
+        if (!GP.store.isLevelComplete(i)) { GP.store.setLevelComplete(i, true); GP.store.addXP(60); awarded += 60; }
+      }
+      GP.store.logPractice(); GP.store.refreshBadges();
+      GP.app.toast(t('toast.levelUnlocked') + (awarded ? ' (+' + awarded + t('toast.xp') + ')' : ''));
+      renderLevels(); renderChooser();
+    }
+
+    function openAndScroll(id) {
+      var el = container.querySelector('#level-' + id);
+      if (!el) return;
+      el.classList.add('is-open'); openLevels.add(id);
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // delegated events
+    container.addEventListener('click', function (e) {
+      var pass = e.target.closest('.js-pass');
+      if (pass) { passSelfcheck(+pass.closest('.level').dataset.level); return; }
+      var comp = e.target.closest('.js-complete');
+      if (comp) { completeLevel(+comp.closest('.level').dataset.level); return; }
+      var head = e.target.closest('.js-head');
+      if (head) {
+        var sec = head.closest('.level'); var id = +sec.dataset.level;
+        sec.classList.toggle('is-open');
+        if (sec.classList.contains('is-open')) openLevels.add(id); else openLevels.delete(id);
+      }
+    });
+    container.addEventListener('change', function (e) {
+      var cb = e.target;
+      if (cb.hasAttribute('data-task')) {
+        var lvl = +cb.dataset.level, idx = +cb.dataset.idx;
+        GP.store.setTask(lvl, idx, cb.checked);
+        GP.store.addXP(cb.checked ? 10 : -10);
+        cb.closest('.task').classList.toggle('done', cb.checked);
+        updateLevelCount(lvl);
+        GP.store.refreshBadges();
+      }
+    });
+    chooser.addEventListener('click', function (e) {
+      var j = e.target.closest('.js-jump');
+      if (j) openAndScroll(+j.dataset.jump);
+    });
+
+    // initial open state
+    var hash = location.hash;
+    var m = hash.match(/^#level-(\d+)/);
+    if (m) { openLevels.add(+m[1]); }
+    else {
+      var fi = 0;
+      for (var i = 0; i < levels.length; i++) { if (!GP.store.isLevelComplete(i)) { fi = i; break; } }
+      openLevels.add(fi);
+    }
+
+    renderChooser();
+    renderLevels();
+    GP.app.renderGenreChips(document.getElementById('genreChips'));
+
+    if (m) { setTimeout(function () { openAndScroll(+m[1]); }, 60); }
+
+    GP.app.onGenre(renderLevels);
+    GP.i18n.onChange(function () { renderLevels(); renderChooser(); });
+  })();
+  </script>
+</body>
+</html>

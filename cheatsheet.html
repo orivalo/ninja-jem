@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Шпаргалка · Ninja Jem</title>
+  <meta name="description" content="Аккорды, 5 позиций пентатоники, конструктор гамм, прогрессии и совмещение аккордов с соло — наглядные диаграммы." />
+  <meta name="author" content="Ninja Jem" />
+  <meta name="theme-color" content="#121212" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Шпаргалка · Ninja Jem" />
+  <meta property="og:description" content="Аккорды, пентатоника, гаммы и прогрессии в наглядных схемах." />
+  <meta property="og:image" content="assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Oswald:wght@500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script>try{var t=JSON.parse(localStorage.getItem('ff_theme'))||'dark';document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('ff_lang');document.documentElement.setAttribute('lang',l==='en'?'en':'ru');}catch(e){}</script>
+</head>
+<body data-page="cheatsheet">
+  <header id="site-nav"></header>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow" data-i18n="nav.cheatsheet"></span>
+      <h1 data-lang="ru">Шпаргалка</h1><h1 data-lang="en">Cheat Sheet</h1>
+      <p class="lead" data-lang="ru">Аккорды, пентатоники, гаммы и прогрессии — наглядно и под рукой.</p>
+      <p class="lead" data-lang="en">Chords, pentatonics, scales and progressions — visual and at hand.</p>
+    </div>
+  </section>
+
+  <!-- CHORDS -->
+  <section class="section" id="chords">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-lang="ru">Аккорды</h2><h2 data-lang="en">Chords</h2>
+        <p class="muted" data-lang="ru">Числа в кружках — пальцы (1 — указательный … 4 — мизинец). ✕ — струна не звучит, ○ — открытая.</p>
+        <p class="muted" data-lang="en">Numbers in dots are fingers (1 = index … 4 = pinky). ✕ = don't play, ○ = open.</p>
+      </div>
+      <div class="chips" id="chordFilter" style="margin-bottom:24px"></div>
+      <div id="chordArea"></div>
+    </div>
+  </section>
+
+  <!-- PENTATONIC -->
+  <section class="section section--alt" id="pentatonic">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-lang="ru">Пентатоника: 5 позиций</h2><h2 data-lang="en">Pentatonic: 5 positions</h2>
+        <p class="muted" data-lang="ru">Ля-минорная пентатоника по всему грифу. <span style="color:var(--red)">●</span> — тоника (корень), <span style="color:var(--amber)">●</span> — остальные ноты.</p>
+        <p class="muted" data-lang="en">A-minor pentatonic across the neck. <span style="color:var(--red)">●</span> = root, <span style="color:var(--amber)">●</span> = other notes.</p>
+      </div>
+      <div class="grid" id="pentBoxes" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))"></div>
+    </div>
+  </section>
+
+  <!-- SCALE EXPLORER -->
+  <section class="section" id="scale-explorer">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-lang="ru">Конструктор гамм</h2><h2 data-lang="en">Scale explorer</h2>
+        <p class="muted" data-lang="ru">Выбери тонику, гамму и позицию — схема построится сама.</p>
+        <p class="muted" data-lang="en">Pick a root, a scale and a position — the diagram builds itself.</p>
+      </div>
+      <div class="card">
+        <div class="row" style="margin-bottom:16px">
+          <label class="row" style="gap:6px"><span class="muted small" data-lang="ru">Тоника</span><span class="muted small" data-lang="en">Root</span>
+            <select id="scRoot" class="field" style="width:auto"></select></label>
+          <label class="row" style="gap:6px"><span class="muted small" data-lang="ru">Гамма</span><span class="muted small" data-lang="en">Scale</span>
+            <select id="scType" class="field" style="width:auto"></select></label>
+          <label class="row" style="gap:6px"><span class="muted small" data-lang="ru">Лад</span><span class="muted small" data-lang="en">Fret</span>
+            <input id="scFret" type="range" min="0" max="12" value="5" style="width:140px"><span id="scFretVal" class="mono">5</span></label>
+          <label class="row" style="gap:6px"><input type="checkbox" id="scNames" checked> <span class="muted small" data-lang="ru">Названия нот</span><span class="muted small" data-lang="en">Note names</span></label>
+        </div>
+        <div class="fret-wide" id="scaleOut"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRESSIONS -->
+  <section class="section section--alt" id="progressions">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-lang="ru">Аккордовые прогрессии</h2><h2 data-lang="en">Chord progressions</h2>
+        <p class="muted" data-lang="ru">Эти последовательности лежат в основе тысяч песен.</p>
+        <p class="muted" data-lang="en">These sequences sit under thousands of songs.</p>
+      </div>
+      <div style="overflow-x:auto">
+      <table class="tbl">
+        <thead><tr>
+          <th data-lang="ru">Формула</th><th data-lang="en">Formula</th>
+          <th data-lang="ru">Пример (до мажор)</th><th data-lang="en">Example (C major)</th>
+          <th data-lang="ru">Где встречается</th><th data-lang="en">Where you hear it</th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="mono">I–IV–V</td><td class="mono">C · F · G</td><td data-lang="ru">рок, блюз, фолк</td><td data-lang="en">rock, blues, folk</td></tr>
+          <tr><td class="mono">I–V–vi–IV</td><td class="mono">C · G · Am · F</td><td data-lang="ru">поп (хит-прогрессия)</td><td data-lang="en">pop (the hit progression)</td></tr>
+          <tr><td class="mono">vi–IV–I–V</td><td class="mono">Am · F · C · G</td><td data-lang="ru">эмоциональный поп/рок</td><td data-lang="en">emotional pop/rock</td></tr>
+          <tr><td class="mono">ii–V–I</td><td class="mono">Dm · G · C</td><td data-lang="ru">джаз, баллады</td><td data-lang="en">jazz, ballads</td></tr>
+          <tr><td class="mono" data-lang="ru">Блюз 12 тактов</td><td class="mono" data-lang="en">12-bar blues</td><td class="mono">A · D · E</td><td data-lang="ru">блюз, рок-н-ролл</td><td data-lang="en">blues, rock'n'roll</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMBINING -->
+  <section class="section" id="combining">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-lang="ru">Как совмещать аккорды и пентатонику</h2><h2 data-lang="en">Combining chords & pentatonic</h2>
+        <p class="muted" data-lang="ru">Определи тональность песни — и солируй в соответствующей пентатонике.</p>
+        <p class="muted" data-lang="en">Find the song's key — then solo in the matching pentatonic.</p>
+      </div>
+      <div style="overflow-x:auto">
+      <table class="tbl">
+        <thead><tr>
+          <th data-lang="ru">Тональность</th><th data-lang="en">Key</th>
+          <th data-lang="ru">Играй пентатонику</th><th data-lang="en">Play pentatonic</th>
+          <th data-lang="ru">Ноты</th><th data-lang="en">Notes</th>
+        </tr></thead>
+        <tbody id="combineBody"></tbody>
+      </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRUMMING -->
+  <section class="section section--alt" id="strumming">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-lang="ru">Бой и перебор</h2><h2 data-lang="en">Strumming & picking</h2>
+        <p class="muted" data-lang="ru">↓ — удар вниз, ↑ — вверх. Рука качается ровно, даже когда не задевает струны.</p>
+        <p class="muted" data-lang="en">↓ = downstroke, ↑ = upstroke. Keep the hand swinging evenly, even when it misses the strings.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card"><h3 data-lang="ru">Простой</h3><h3 data-lang="en">Simple</h3><p class="mono" style="font-size:1.4rem">↓ ↓ ↓ ↓</p><p class="muted mb0" data-lang="ru">Четыре удара вниз — для самых первых песен.</p><p class="muted mb0" data-lang="en">Four downstrokes — for your very first songs.</p></div>
+        <div class="card"><h3 data-lang="ru">Универсальный</h3><h3 data-lang="en">All-purpose</h3><p class="mono" style="font-size:1.4rem">↓ ↓↑ ↑↓↑</p><p class="muted mb0" data-lang="ru">Подходит к огромному количеству поп/рок песен.</p><p class="muted mb0" data-lang="en">Fits a huge number of pop/rock songs.</p></div>
+        <div class="card"><h3 data-lang="ru">Перебор</h3><h3 data-lang="en">Fingerpick</h3><p class="mono" style="font-size:1.4rem">p i m a</p><p class="muted mb0" data-lang="ru">Большой палец — бас, i-m-a — три верхние струны.</p><p class="muted mb0" data-lang="en">Thumb = bass, i-m-a = the three top strings.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TUNING / CAPO -->
+  <section class="section" id="tuning-capo">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-lang="ru">Строй и каподастр</h2><h2 data-lang="en">Tuning & capo</h2>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3 data-lang="ru">Стандартный строй</h3><h3 data-lang="en">Standard tuning</h3>
+          <p class="mono" style="font-size:1.3rem">E · A · D · G · B · E</p>
+          <p class="muted mb0" data-lang="ru">От толстой струны к тонкой. Опорные ноты можно прослушать на странице «Грамота».</p>
+          <p class="muted mb0" data-lang="en">From thickest to thinnest string. Hear reference tones on the Literacy page.</p>
+          <hr>
+          <h3 data-lang="ru">Drop D</h3><h3 data-lang="en">Drop D</h3>
+          <p class="mono" style="font-size:1.3rem">D · A · D · G · B · E</p>
+          <p class="muted mb0" data-lang="ru">Опусти 6-ю струну на тон — тяжёлые риффы одним пальцем.</p>
+          <p class="muted mb0" data-lang="en">Drop the low string a whole step — heavy riffs with one finger.</p>
+        </div>
+        <div class="card">
+          <h3 data-lang="ru">Каподастр — зачем</h3><h3 data-lang="en">Capo — why</h3>
+          <p class="muted" data-lang="ru">Каподастр зажимает все струны на одном ладу и поднимает тональность. Ты играешь привычные открытые аккорды, а звучат они выше — удобно подстроиться под голос.</p>
+          <p class="muted" data-lang="en">A capo clamps all strings at one fret and raises the key. You play familiar open shapes but they sound higher — handy for matching your voice.</p>
+          <p class="muted mb0" data-lang="ru"><strong>Пример:</strong> каподастр на 2 ладу + форма G звучит как A.</p>
+          <p class="muted mb0" data-lang="en"><strong>Example:</strong> capo on fret 2 + a G shape sounds like A.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/data/chords.js"></script>
+  <script src="assets/js/data/scales.js"></script>
+  <script src="assets/js/data/genres.js"></script>
+  <script src="assets/js/data/curriculum.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/diagrams.js"></script>
+  <script src="assets/js/tabs.js"></script>
+  <script src="assets/js/metronome.js"></script>
+  <script src="assets/js/tuner.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+  (function () {
+    var pick = function (o) { return GP.i18n.pick(o); };
+    var t = function (k) { return GP.i18n.t(k); };
+
+    /* ----- chords ----- */
+    var filterEl = document.getElementById('chordFilter');
+    var chordArea = document.getElementById('chordArea');
+    var activeFilter = 'all';
+
+    function renderFilter() {
+      var L = GP.i18n.lang;
+      var allLbl = L === 'en' ? 'All' : 'Все';
+      var html = '<button class="chip' + (activeFilter === 'all' ? ' is-active' : '') + '" data-f="all">' + allLbl + '</button>';
+      html += GP.chords.groups.map(function (g) {
+        return '<button class="chip' + (activeFilter === g.id ? ' is-active' : '') + '" data-f="' + g.id + '">' + pick(g.name) + '</button>';
+      }).join('');
+      filterEl.innerHTML = html;
+    }
+    function renderChords() {
+      chordArea.innerHTML = '';
+      GP.chords.groups.forEach(function (grp) {
+        if (activeFilter !== 'all' && grp.id !== activeFilter) return;
+        var sec = document.createElement('div'); sec.style.marginBottom = '30px';
+        sec.innerHTML = '<h3>' + pick(grp.name) + '</h3>';
+        var grid = document.createElement('div'); grid.className = 'diagram-grid';
+        grp.items.forEach(function (name) {
+          var d = document.createElement('div'); d.className = 'diagram';
+          d.innerHTML = '<div class="diagram__name">' + name + '</div>' + GP.diagrams.chordSVG(name);
+          grid.appendChild(d);
+        });
+        sec.appendChild(grid); chordArea.appendChild(sec);
+      });
+    }
+    filterEl.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-f]'); if (!b) return;
+      activeFilter = b.dataset.f; renderFilter(); renderChords();
+    });
+
+    /* ----- pentatonic boxes ----- */
+    function renderBoxes() {
+      var host = document.getElementById('pentBoxes'); host.innerHTML = '';
+      GP.scales.pentBoxes.forEach(function (b) {
+        var d = document.createElement('div'); d.className = 'card';
+        d.innerHTML = '<div class="diagram__name" style="margin-bottom:8px">' + pick(b.label) + ' <span class="muted small">(' + b.lo + '–' + b.hi + ')</span></div>' +
+          GP.diagrams.scaleSVG('A', 'minPent', b.lo, b.hi, { showNames: false });
+        host.appendChild(d);
+      });
+    }
+
+    /* ----- scale explorer ----- */
+    var scRoot = document.getElementById('scRoot'), scType = document.getElementById('scType'),
+        scFret = document.getElementById('scFret'), scFretVal = document.getElementById('scFretVal'),
+        scNames = document.getElementById('scNames'), scaleOut = document.getElementById('scaleOut');
+    function fillSelects() {
+      scRoot.innerHTML = GP.scales.NOTES.map(function (n) { return '<option value="' + n + '">' + n + '</option>'; }).join('');
+      scRoot.value = 'A';
+      scType.innerHTML = Object.keys(GP.scales.list).map(function (k) {
+        return '<option value="' + k + '">' + pick(GP.scales.list[k].name) + '</option>';
+      }).join('');
+      scType.value = 'minPent';
+    }
+    function renderScale() {
+      var start = +scFret.value; scFretVal.textContent = start;
+      var hi = Math.min(start + 4, 17);
+      scaleOut.innerHTML = GP.diagrams.scaleSVG(scRoot.value, scType.value, start, hi, { showNames: scNames.checked });
+    }
+    [scRoot, scType, scNames].forEach(function (el) { el.addEventListener('change', renderScale); });
+    scFret.addEventListener('input', renderScale);
+
+    /* ----- combine table ----- */
+    function renderCombine() {
+      document.getElementById('combineBody').innerHTML = GP.scales.keyToScale.map(function (r) {
+        return '<tr><td>' + pick(r.key) + '</td><td>' + r.scale + '</td><td class="mono muted">' + r.roots + '</td></tr>';
+      }).join('');
+    }
+
+    function renderAll() {
+      renderFilter(); renderChords(); renderBoxes(); renderCombine();
+      var rv = scRoot.value, tv = scType.value;
+      fillSelects(); scRoot.value = rv || 'A'; scType.value = tv || 'minPent';
+      renderScale();
+    }
+
+    fillSelects();
+    renderAll();
+    GP.i18n.onChange(renderAll);
+  })();
+  </script>
+</body>
+</html>
