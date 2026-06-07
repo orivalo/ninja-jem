@@ -1,58 +1,60 @@
 # 🥷🎸 Ninja Jem
 
-**Играй и учись в удовольствие — и держи дисциплину.**
-*Play and learn for joy — and keep your discipline.*
+**Play and learn for joy — and keep your discipline.**
+*Играй и учись в удовольствие — и держи дисциплину.*
 
-Ninja Jem — учебный веб-сайт для обучения игре на гитаре «от первой ноты до соло».
-Структурированный путь по уровням (80% практики / 20% теории), с подсказками и
-видео-демонстрациями для новичков, интерактивными диаграммами аккордов и грифа,
-тюнером, метрономом и отслеживанием прогресса. Двуязычный интерфейс **RU / EN**.
+Ninja Jem is an educational website for learning guitar "from your first note to soloing."
+A structured, level-by-level path (80% practice / 20% theory) with hints and
+video demonstrations for beginners, interactive chord and fretboard diagrams,
+a tuner, a metronome and progress tracking. Bilingual interface **RU / EN**.
 
-> Проект сделан студентом как **учебный (академический) проект для университета** — и для себя.
+> Built by a student as an **academic university project** — and for myself.
 > Hosted as a static site (e.g. GitHub Pages).
 
 ---
 
-## ✨ Возможности
+## ✨ Features
 
-- **Старт (`path.html`)** — путь из 7 уровней (0 → 6): теория, практические задания,
-  жанровая песня/рифф, самопроверка. **Прыжок на любой уровень** для тех, кто уже играет.
-  У непонятных шагов — **подсказка**, **📺 видео-демонстрация** и **📖 ссылка на нужный раздел сайта**.
-- **Шпаргалка (`cheatsheet.html`)** — 31 аккорд (SVG-диаграммы), 5 позиций пентатоники,
-  конструктор гамм, аккордовые прогрессии, таблица «как совмещать аккорды и соло», бой/перебор, строй и каподастр.
-- **Грамота (`basics.html`)** — посадка и хват грифа, настройка с **опорными нотами (Web Audio)**,
-  чтение табов и нот, **интерактивная карта грифа**, техники, **метроном**.
-- **Заметки (`notes.html`)** — личные заметки и сохранение табов (localStorage), экспорт/импорт резервной копии.
-- **Прогресс (`progress.html`)** — стрик, очки опыта, ранг, достижения, календарь практики.
-- **О проекте (`about.html`)** — методика, источники, FAQ, дисклеймер.
+- **Start (`path.html`)** — a 7-level path (0 → 6): theory, practice tasks,
+  a genre song/riff, and a self-check. **Jump to any level** if you already play.
+  Tricky steps come with a **hint**, a **📺 video demo** and a **📖 link to the relevant section** of the site.
+- **Cheat Sheet (`cheatsheet.html`)** — 31 chords (SVG diagrams), 5 pentatonic positions,
+  a scale explorer, chord progressions, a "how to combine chords with lead" table, strumming/picking, tuning and capo.
+- **Literacy (`basics.html`)** — posture and how to hold the neck, tuning with **reference tones (Web Audio)**,
+  reading tabs and notation, an **interactive fretboard map**, techniques, and a **metronome**.
+- **Notes (`notes.html`)** — personal notes and saved tabs (localStorage), with backup export/import.
+- **Progress (`progress.html`)** — streak, experience points, rank, achievements, and a practice calendar.
+- **About (`about.html`)** — method, sources, FAQ, disclaimer.
 
-## 🎵 Жанры
-Рок · Аниме / J-rock · Поп / акустика · Блюз / метал / фингерстайл.
-Выбор жанра меняет песни и риффы в заданиях (сохраняется в браузере).
+## 🎵 Genres
+Rock · Anime / J-rock · Pop / acoustic · Blues / metal / fingerstyle.
+Choosing a genre changes the songs and riffs in the tasks (saved in the browser).
 
-## 🛠 Технологии
-Чистые **HTML + CSS + JavaScript**, без сборки и зависимостей. Весь интерактив — на ванильном JS
-(SVG-рендер диаграмм, парсер табов, Web Audio метроном и тюнер). Прогресс — в `localStorage`.
-Шрифты: Google Fonts (Oswald + Manrope) с системным фолбэком.
+## 🛠 Tech
+Plain **HTML + CSS + JavaScript**, no build step and no dependencies. All interactivity is vanilla JS
+(SVG diagram rendering, a tab parser, a Web Audio metronome and tuner). Progress is stored in `localStorage`.
+Fonts: Google Fonts (Oswald + Manrope) with a system fallback.
 
-## 🚀 Запуск локально
-Открой `index.html` двойным кликом — сайт работает офлайн, без сервера.
+## 🚀 Run locally
+Open `index.html` with a double-click — the site works offline, no server needed.
 
-Для корректной загрузки шрифтов можно поднять локальный сервер:
+For correct font loading you can start a local server:
+
 ```bash
 python -m http.server 8099
-# затем открой http://localhost:8099
+# then open http://localhost:8099
 ```
 
-## 🌐 Деплой на GitHub Pages
-1. Создай репозиторий и залей содержимое этой папки.
-2. **Settings → Pages → Build and deployment → Source: Deploy from a branch** → ветка `main`, папка `/ (root)`.
-3. Сайт будет доступен по адресу `https://<username>.github.io/<repo>/`.
+## 🌐 Deploy to GitHub Pages
+1. Create a repository and upload the contents of this folder (files at the repo **root**).
+2. **Settings → Pages → Build and deployment → Source: Deploy from a branch** → branch `main`, folder `/ (root)`.
+3. The site will be available at `https://<username>.github.io/<repo>/`.
 
-Все ссылки внутри сайта относительные, поэтому он работает и в подпапке репозитория.
-Файл `.nojekyll` отключает обработку Jekyll, `404.html` — кастомная страница ошибки.
+All links inside the site are relative, so it also works from a repository subpath.
+The `.nojekyll` file disables Jekyll processing, and `404.html` is a custom error page.
 
-## 📁 Структура
+## 📁 Structure
+
 ```
 index.html  path.html  cheatsheet.html  basics.html  notes.html  progress.html  about.html
 404.html  robots.txt  .nojekyll
@@ -63,28 +65,28 @@ assets/
   img/ favicon.svg
 ```
 
-## 📚 Методика и источники
-Архитектура опирается на модель Fender Play (путь → уровень, выбор жанра, нелинейность,
-самопроверка) и порядок тем из методик Guitar Chalk / TrueFire; геймификация (стрики/XP) —
-по исследованиям удержания в обучающих приложениях.
+## 📚 Method and sources
+The architecture draws on the Fender Play model (path → level, genre choice, non-linearity,
+self-assessment) and the topic order from the Guitar Chalk / TrueFire methods; the gamification
+(streaks/XP) is based on research into retention in learning apps.
 - Fender Play — https://www.fender.com/play
 - Guitar Chalk — https://www.guitarchalk.com/teach-guitar-in-order/
 - TrueFire — https://learn.truefire.com/guitar-learning-roadmap
 - Guitar Orb — https://www.guitarorb.com/learning-guitar-roadmap/
 
-## ⚖️ Авторские права
-Сайт **не размещает** полные табы защищённых авторским правом песен. Учебные риффы —
-оригинальные и упрощённые; для конкретных песен даются **ссылки** на видео-уроки (YouTube)
-и сторонние ресурсы с табами (Songsterr, Ultimate Guitar). Все названия и исполнители
-принадлежат их правообладателям.
+## ⚖️ Copyright
+The site **does not host** full tabs of copyrighted songs. The practice riffs are
+original and simplified; for specific songs it provides **links** to video lessons (YouTube)
+and third-party tab resources (Songsterr, Ultimate Guitar). All titles and artists
+belong to their respective owners.
 
-## ✅ Качество (чек-листы)
-Сделано с оглядкой на [Front-End Checklist](https://frontendchecklist.io/) и
+## ✅ Quality (checklists)
+Built with an eye on the [Front-End Checklist](https://frontendchecklist.io/) and the
 [Toptal Web Dev Checklist](https://www.toptal.com/developers/webdevchecklist):
-семантический HTML, `lang`, meta-теги и Open Graph, favicon, кастомная 404,
-доступность (skip-link, `aria-current`, фокус-стили, контраст), адаптивная вёрстка,
-относительные ссылки, шрифты с `display=swap`.
+semantic HTML, `lang`, meta tags and Open Graph, a favicon, a custom 404,
+accessibility (skip-link, `aria-current`, focus styles, contrast), responsive layout,
+relative links, and fonts with `display=swap`.
 
 ---
 
-© 2026 Ninja Jem · учебный проект.
+© 2026 Ninja Jem · educational project.
